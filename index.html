@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Системы кондиционирования воздуха — ITC AIR</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/icons/check.svg" type="image/svg+xml">
   <script defer src="script.js"></script>
 </head>
 <body id="top" tabindex="-1">
@@ -32,7 +33,7 @@
     <section class="container solutions">
       <h2>КАКИЕ РЕШЕНИЯ МЫ ПРЕДЛАГАЕМ?</h2>
       <div class="catalog">
-        <a href="#request">
+        <a href="precision.html">
           <img src="assets/images/precision.webp" alt="">
           <span>Прецизионные СКВ</span>
         </a>
@@ -168,7 +169,7 @@
     </div>
   </footer>
 
-  <aside class="cookies" aria-label="Уведомление о файлах cookie">
+  <aside class="cookies" aria-label="Уведомление о файлах cookie" hidden>
     <button class="dismiss" aria-label="Закрыть уведомление"></button>
     Мы используем файлы cookie, чтобы улучшить работу сайта и сделать его удобнее. Продолжая использовать сайт, Вы соглашаетесь с нашей
     <a href="#details-title" data-details="cookies">Политикой использования файлов cookie.</a>
@@ -181,13 +182,22 @@
     <p>Запросить полный текст документа можно по адресу <a href="mailto:info@gkiskra.ru">info@gkiskra.ru</a>.</p>
   </dialog>
 
-  <dialog class="confirmation" aria-labelledby="confirmation-title" aria-describedby="confirmation-message">
+  <dialog class="request-result confirmation" aria-labelledby="confirmation-title" aria-describedby="confirmation-message">
     <button class="dismiss" aria-label="Закрыть"></button>
     <div>
       <h2 id="confirmation-title">Заявка отправлена</h2>
       <p id="confirmation-message">Спасибо за обращение!<br>Наш специалист свяжется с вами в ближайшее время.</p>
     </div>
     <div class="envelope"><img src="assets/images/envelope.png" alt=""></div>
+  </dialog>
+
+  <dialog class="request-result send-error" aria-labelledby="send-error-title" aria-describedby="send-error-message">
+    <button class="dismiss" aria-label="Закрыть"></button>
+    <div>
+      <h2 id="send-error-title">Не удалось<br>отправить заявку</h2>
+      <p id="send-error-message">Попробуйте ещё раз<br>или свяжитесь с нами по телефону<br><a href="tel:+78005556992">8 800 555-69-92</a>.</p>
+    </div>
+    <div class="envelope"><img src="assets/images/envelope-error.png" alt=""></div>
   </dialog>
 </body>
 </html>

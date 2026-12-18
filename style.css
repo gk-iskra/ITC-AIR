@@ -81,7 +81,7 @@ h2 { position: relative; top: .2rem; }
 
 .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .band { background: var(--panel); }
-.band, .solutions, .benefits, footer { padding-block: var(--section); }
+.band, .solutions, .benefits, .purpose, .differences, footer { padding-block: var(--section); }
 .illustration, .feature {
   width: 100%;
   height: 100%;
@@ -173,6 +173,41 @@ h2 { position: relative; top: .2rem; }
 }
 
 .clients img { width: 100%; height: 13.4rem; object-fit: contain; }
+
+.product-intro { padding-block: 6.4rem var(--section); }
+.breadcrumbs { color: #333; font-size: 2rem; }
+.breadcrumbs a { transition: color var(--duration); }
+.breadcrumbs a:hover { color: var(--blue); text-decoration: underline; }
+.product-intro h1 { margin-block: var(--gap); }
+.product-intro img { width: 100%; height: auto; border-radius: var(--radius); }
+.purpose p + p { margin-top: 1.2rem; }
+.purpose h3 { margin: 2.4rem 0 .8rem; }
+.request-link {
+  display: grid;
+  place-items: center;
+  width: min(100%, 42.2rem);
+  min-height: 8rem;
+  margin-top: 2.4rem;
+  border-radius: 1.2rem;
+  background: var(--blue);
+  color: white;
+  font-weight: 700;
+  transition: background-color var(--duration);
+}
+.request-link:hover { background: #496a9f; }
+.product-features {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.product-features li {
+  padding: 4rem;
+  background: var(--panel);
+  border-radius: var(--radius);
+}
+.band .product-features li { background: white; }
+.product-features .wide { grid-column: span 2; }
+.product-features img { width: 4.8rem; height: 4.8rem; margin-bottom: 2rem; }
 
 .benefits article { padding: 4rem 4rem 4rem 10.8rem; }
 .icon { left: 4rem; top: 4rem; }
@@ -339,7 +374,7 @@ dialog p { margin-top: 16px; }
 dialog .dismiss { width: 36px; height: 36px; background-size: 24px; }
 
 body:has(dialog[open]) { overflow: hidden; }
-.confirmation {
+.request-result {
   width: min(86.8rem, 92vw);
   max-width: none;
   padding: 4rem;
@@ -347,14 +382,16 @@ body:has(dialog[open]) { overflow: hidden; }
   color: inherit;
   font: inherit;
 }
-.confirmation[open] {
+.request-result[open] {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--gap);
 }
-.confirmation::backdrop { background: rgb(29 29 27 / 80%); }
-.confirmation h2 { top: 0; font: 500 3.2rem/3.8rem "ITC Air", Bahnschrift, Arial, sans-serif; color: inherit; }
-.confirmation p { margin-top: 1.2rem; }
+.request-result::backdrop { background: rgb(29 29 27 / 80%); }
+.request-result h2 { top: 0; font: 500 3.2rem/3.8rem "ITC Air", Bahnschrift, Arial, sans-serif; color: inherit; }
+.request-result p { margin-top: 1.2rem; }
+.request-result a { font-weight: 500; white-space: nowrap; }
+.request-result a:hover { text-decoration: underline; }
 .envelope {
   display: grid;
   place-items: center;
@@ -363,7 +400,7 @@ body:has(dialog[open]) { overflow: hidden; }
   border-radius: var(--radius);
 }
 .envelope img { width: 88%; max-height: 95%; object-fit: contain; transform: translateY(5.5%); }
-.confirmation .dismiss {
+.request-result .dismiss {
   top: 2rem;
   right: 2rem;
   width: 6.4rem;
@@ -374,7 +411,7 @@ body:has(dialog[open]) { overflow: hidden; }
   color: var(--blue);
   transition: background-color var(--duration), color var(--duration);
 }
-.confirmation .dismiss::before {
+.request-result .dismiss::before {
   content: "";
   display: block;
   margin: auto;
@@ -383,10 +420,14 @@ body:has(dialog[open]) { overflow: hidden; }
   background: currentColor;
   mask: url("assets/icons/close.svg") center/contain no-repeat;
 }
-.confirmation .dismiss:hover { background: var(--blue); color: white; }
+.request-result .dismiss:hover { background: var(--blue); color: white; }
 
 @media (max-width: 1199px) {
   :root { font-size: 7px; --section: 6rem; }
+  .product-intro h1 { font-size: clamp(3.6rem, 3vw, 5.2rem); line-height: 1.2; }
+  .product-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .product-features br { display: none; }
+  .purpose .illustration { height: auto; align-self: start; }
   .catalog { grid-template-columns: 1fr 1fr; }
   .catalog a:nth-child(n) { grid-column: auto; }
   .catalog span { padding: 2.5rem; }
@@ -399,6 +440,9 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 
 @media (max-width: 900px) {
+  .product-intro { padding-top: 4rem; }
+  .product-intro img { aspect-ratio: 3/1; object-fit: cover; object-position: 70% center; }
+  .purpose .illustration { max-height: 52rem; }
   .columns { grid-template-columns: 1fr; }
   .hero .illustration, .request .illustration { height: auto; min-height: 0; aspect-ratio: 868/472; }
   .request .illustration { aspect-ratio: 868/564; }
@@ -420,7 +464,13 @@ body:has(dialog[open]) { overflow: hidden; }
   .container { width: calc(100% - 36px); }
   .header address { flex-direction: column; align-items: end; gap: 0; font-size: 2rem; }
   .brand { font-size: 4rem; }
-  h1 { font-size: clamp(20px, 6vw, 34px); line-height: 1.18; }
+  h1, .product-intro h1 { font-size: clamp(20px, 6vw, 34px); line-height: 1.18; }
+  .product-intro img { aspect-ratio: 2/1; object-position: 80% center; }
+  .request-link { width: 100%; }
+  .product-features { grid-template-columns: minmax(0, 1fr); }
+  .product-features .wide { grid-column: auto; }
+  .product-features li { padding: 2.5rem; }
+  .product-features img { margin-bottom: 1.5rem; }
   h2, h3, .request h2 { font-size: 2.9rem; line-height: 1.2; }
   h1, h2 { margin-bottom: 3rem; }
   .hero { padding-block: 3rem 1rem; }
@@ -439,10 +489,10 @@ body:has(dialog[open]) { overflow: hidden; }
   footer .brand { line-height: 1; }
   .cookies { width: calc(100% - 24px); right: 12px; padding-right: 5rem; }
   .dismiss { width: 32px; height: 32px; background-size: 22px; }
-  .confirmation[open] { grid-template-columns: 1fr; gap: 3rem; padding: 3rem; }
-  .confirmation h2 { padding-right: 6rem; }
-  .confirmation p { margin-top: 2rem; }
-  .envelope { height: auto; aspect-ratio: 382/296; max-height: 32rem; }
+  .request-result[open] { grid-template-columns: 1fr; gap: 3rem; padding: 3rem; }
+  .request-result h2 { padding-right: 6rem; }
+  .request-result p { margin-top: 2rem; }
+  .envelope { width: 100%; height: auto; aspect-ratio: 382/296; max-height: 32rem; }
   .envelope img { max-width: 36rem; }
 }
 

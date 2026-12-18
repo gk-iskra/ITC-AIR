@@ -4,7 +4,7 @@ const noticeKey = 'itc-air-notice-closed';
 try {
   notice.hidden = localStorage.getItem(noticeKey) === 'yes';
 } catch {
-  // Storage may be disabled in a private window.
+  notice.hidden = false;
 }
 
 notice.querySelector('.dismiss').addEventListener('click', () => {
@@ -79,7 +79,7 @@ document.querySelectorAll('a[href="#top"], a[href="#request"]').forEach(link => 
   });
 });
 
-document.querySelectorAll('.catalog a').forEach(card => {
+document.querySelectorAll('.catalog a[href="#request"]').forEach(card => {
   card.addEventListener('click', () => {
     solution = card.textContent.trim();
     statusMessage.textContent = 'Тема заявки — ' + solution;
@@ -90,6 +90,7 @@ const { name: fullName, phone, email, consent } = form.elements;
 const submit = form.querySelector('[type="submit"]');
 const error = form.querySelector('.form-error');
 const confirmation = document.querySelector('.confirmation');
+const sendError = document.querySelector('.send-error');
 const fields = [fullName, phone, email, consent];
 const checkMessage = 'Пожалуйста, проверьте правильность заполненных полей. Обязательные поля отмечены *';
 const phoneTemplate = '+7 (999) 999 99 99';
@@ -194,6 +195,8 @@ function openDraft(data) {
   location.href = 'mailto:info@gkiskra.ru?subject=' + encodeURIComponent(data.subject) + '&body=' + encodeURIComponent(body);
 }
 
+sendError.addEventListener('close', () => submit.focus({ preventScroll: true }));
+
 confirmation.addEventListener('close', () => {
   form.reset();
   submit.disabled = false;
@@ -218,7 +221,7 @@ form.addEventListener('submit', async event => {
   const data = Object.fromEntries(new FormData(form));
   data.name = data.name.trim();
   data.company = data.company.trim();
-  data.subject = solution || 'Системы кондиционирования воздуха';
+  data.subject = solution || form.dataset.subject || 'Системы кондиционирования воздуха';
   if (location.protocol === 'file:') return openDraft(data);
 
   const inputs = form.querySelectorAll('input, button');
@@ -231,11 +234,10 @@ form.addEventListener('submit', async event => {
       body: JSON.stringify(data),
       signal: AbortSignal.timeout(15000)
     });
-    if (response.status === 404 || response.status === 405) return openDraft(data);
     if (!response.ok || !(await response.json()).accepted) throw new Error('Request not accepted');
     confirmation.showModal();
   } catch {
-    error.textContent = 'Не удалось отправить заявку. Попробуйте ещё раз или напишите на info@gkiskra.ru.';
+    sendError.showModal();
   } finally {
     form.removeAttribute('aria-busy');
     inputs.forEach(input => input.disabled = input === submit && confirmation.open);

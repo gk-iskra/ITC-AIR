@@ -54,7 +54,7 @@ const server = http.createServer(async (req, res) => {
     const path = req.url.split('?')[0];
     if (path === '/api/requests') return await receive(req, res);
     const file = path === '/' ? '/index.html' : path;
-    if (req.method !== 'GET' || !(/^\/(index\.html|style\.css|script\.js)$/.test(file) ||
+    if (req.method !== 'GET' || !(/^\/(index\.html|precision\.html|style\.css|script\.js)$/.test(file) ||
         /^\/assets\/(images|clients|icons|fonts)\/[\w-]+\.(png|webp|svg|woff2)$/.test(file))) {
       res.writeHead(404).end();
       return;
