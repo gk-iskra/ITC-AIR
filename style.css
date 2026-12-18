@@ -62,13 +62,13 @@ button, input {
 
 button { cursor: pointer; text-align: inherit; }
 :focus-visible { outline: 3px solid #cb243f; outline-offset: 3px; }
-address a, [data-details] {
+address a, .copyright a, .cookies a, .consent a {
   text-decoration: underline transparent;
   transition: text-decoration-color var(--duration);
 }
-address a:hover, [data-details]:hover { text-decoration-color: currentColor; }
+address a:hover, .copyright a:hover, .cookies a:hover, .consent a:hover { text-decoration-color: currentColor; }
 h1, h2, h3, .catalog { font-weight: 500; }
-h1, h2, .header, [data-details="cookies"], dialog a { color: var(--blue); }
+h1, h2, .header, .cookies a, dialog a { color: var(--blue); }
 h1, .brand { font-size: 5.2rem; line-height: 6.7rem; }
 h1, h2 { margin-bottom: 4rem; }
 h2, h3, .promises, .catalog { font-size: 3.2rem; line-height: 3.8rem; }
@@ -81,7 +81,7 @@ h2 { position: relative; top: .2rem; }
 
 .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .band { background: var(--panel); }
-.band, .solutions, .benefits, .purpose, .differences, footer { padding-block: var(--section); }
+.band, .solutions, .benefits, .purpose, .system-types, .differences, footer { padding-block: var(--section); }
 .illustration, .feature {
   width: 100%;
   height: 100%;
@@ -174,7 +174,20 @@ h2 { position: relative; top: .2rem; }
 
 .clients img { width: 100%; height: 13.4rem; object-fit: contain; }
 
-.product-intro { padding-block: 6.4rem var(--section); }
+.product-intro, .privacy { padding-block: 6.4rem var(--section); }
+.privacy { color: #333; font-size: 2rem; letter-spacing: -.0001em; overflow-wrap: anywhere; }
+.privacy h1, .privacy h2 {
+  margin: var(--gap) 0 2rem;
+  font-size: 3.2rem;
+  line-height: 4.1rem;
+  letter-spacing: -.0004em;
+}
+.privacy p + p { margin-top: 2rem; }
+.privacy #cookies:not(:target) { display: none; }
+.not-found { align-items: center; padding-block: 10.4rem 12rem; }
+.not-found h1 { margin-bottom: var(--gap); }
+.not-found .request-link { margin-top: 3.2rem; }
+.not-found img { width: 100%; height: auto; border-radius: var(--radius); }
 .breadcrumbs { color: #333; font-size: 2rem; }
 .breadcrumbs a { transition: color var(--duration); }
 .breadcrumbs a:hover { color: var(--blue); text-decoration: underline; }
@@ -182,6 +195,18 @@ h2 { position: relative; top: .2rem; }
 .product-intro img { width: 100%; height: auto; border-radius: var(--radius); }
 .purpose p + p { margin-top: 1.2rem; }
 .purpose h3 { margin: 2.4rem 0 .8rem; }
+.commercial-units { height: auto; align-self: start; }
+.system-types ol { list-style: none; margin: 0; padding: 0; }
+.system-types li {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: .6rem 2rem;
+  align-content: start;
+  padding: 4rem;
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.system-types img { grid-row: span 2; width: 100%; }
 .request-link {
   display: grid;
   place-items: center;
@@ -333,7 +358,7 @@ footer h3 { font-size: inherit; color: #a8a8a7; line-height: 2.6rem; margin-bott
 footer address a { display: block; }
 footer a[href^="mailto:"] { font-family: "ITC Contacts", Arial, sans-serif; font-weight: 600; }
 .copyright { text-align: right; white-space: nowrap; }
-.copyright button { float: right; }
+.copyright a { float: right; }
 
 .cookies {
   position: fixed;
@@ -359,7 +384,7 @@ footer a[href^="mailto:"] { font-family: "ITC Contacts", Arial, sans-serif; font
   background: url("assets/icons/close.svg") center/2.4rem no-repeat;
 }
 
-.cookies [data-details] { display: inline; font-weight: 500; }
+.cookies a { font-weight: 500; }
 dialog {
   border: 0;
   border-radius: var(--radius);
@@ -426,7 +451,7 @@ body:has(dialog[open]) { overflow: hidden; }
   :root { font-size: 7px; --section: 6rem; }
   .product-intro h1 { font-size: clamp(3.6rem, 3vw, 5.2rem); line-height: 1.2; }
   .product-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .product-features br { display: none; }
+  .product-features br, .system-types br { display: none; }
   .purpose .illustration { height: auto; align-self: start; }
   .catalog { grid-template-columns: 1fr 1fr; }
   .catalog a:nth-child(n) { grid-column: auto; }
@@ -440,7 +465,9 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 
 @media (max-width: 900px) {
-  .product-intro { padding-top: 4rem; }
+  .product-intro, .privacy { padding-top: 4rem; }
+  .not-found { padding-block: 4rem var(--section); gap: 5rem; }
+  .not-found img { max-width: 62rem; }
   .product-intro img { aspect-ratio: 3/1; object-fit: cover; object-position: 70% center; }
   .purpose .illustration { max-height: 52rem; }
   .columns { grid-template-columns: 1fr; }
@@ -456,7 +483,7 @@ body:has(dialog[open]) { overflow: hidden; }
   footer .container { grid-template-columns: 1fr 1fr; }
   footer .container > *, footer .container > div, footer .container .copyright { grid-column: auto; }
   .copyright { text-align: left; }
-  .copyright button { float: none; }
+  .copyright a { float: none; }
 }
 
 @media (max-width: 620px) {
@@ -465,12 +492,18 @@ body:has(dialog[open]) { overflow: hidden; }
   .header address { flex-direction: column; align-items: end; gap: 0; font-size: 2rem; }
   .brand { font-size: 4rem; }
   h1, .product-intro h1 { font-size: clamp(20px, 6vw, 34px); line-height: 1.18; }
+  .privacy h1, .privacy h2 { font-size: clamp(18px, 5.3vw, 22px); line-height: 1.25; }
+  .not-found p br { display: none; }
   .product-intro img { aspect-ratio: 2/1; object-position: 80% center; }
+  .product-intro .commercial-banner { object-position: 90% center; }
   .request-link { width: 100%; }
   .product-features { grid-template-columns: minmax(0, 1fr); }
   .product-features .wide { grid-column: auto; }
   .product-features li { padding: 2.5rem; }
   .product-features img { margin-bottom: 1.5rem; }
+  .system-types li { padding: 2.5rem; gap: 1.5rem; }
+  .system-types img { grid-row: auto; width: 2.3rem; margin-top: -.5rem; }
+  .system-types p { grid-column: 1 / -1; }
   h2, h3, .request h2 { font-size: 2.9rem; line-height: 1.2; }
   h1, h2 { margin-bottom: 3rem; }
   .hero { padding-block: 3rem 1rem; }

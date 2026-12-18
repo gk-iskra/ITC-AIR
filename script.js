@@ -16,27 +16,6 @@ notice.querySelector('.dismiss').addEventListener('click', () => {
   }
 });
 
-const details = {
-  cookies: {
-    title: 'Использование файлов cookie',
-    text: 'Страница запоминает закрытие уведомления в локальном хранилище браузера. Чтобы увидеть его снова, очистите данные сайта в настройках браузера.'
-  },
-  privacy: {
-    title: 'Обработка персональных данных',
-    text: 'Контактные данные из заявки нужны для обратной связи. При отправке через сайт заявка сохраняется на сервере. В почтовом приложении вы можете проверить данные перед отправкой письма.'
-  }
-};
-
-const dialog = document.querySelector('[aria-labelledby="details-title"]');
-document.querySelectorAll('[data-details]').forEach(link => {
-  link.addEventListener('click', event => {
-    event.preventDefault();
-    const info = details[link.dataset.details];
-    dialog.querySelector('h2').textContent = info.title;
-    dialog.querySelector('p').textContent = info.text;
-    dialog.showModal();
-  });
-});
 document.querySelectorAll('dialog').forEach(modal => {
   modal.querySelector('.dismiss').addEventListener('click', () => modal.close());
   modal.addEventListener('click', event => {
@@ -49,7 +28,6 @@ document.querySelectorAll('dialog').forEach(modal => {
 
 const form = document.querySelector('form');
 const statusMessage = form.querySelector('output');
-let solution = '';
 
 // Native smooth scrolling has a browser-defined duration.
 let scrollFrame;
@@ -76,13 +54,6 @@ document.querySelectorAll('a[href="#top"], a[href="#request"]').forEach(link => 
     }
 
     scrollFrame = requestAnimationFrame(scrollStep);
-  });
-});
-
-document.querySelectorAll('.catalog a[href="#request"]').forEach(card => {
-  card.addEventListener('click', () => {
-    solution = card.textContent.trim();
-    statusMessage.textContent = 'Тема заявки — ' + solution;
   });
 });
 
@@ -202,7 +173,6 @@ confirmation.addEventListener('close', () => {
   submit.disabled = false;
   submit.focus({ preventScroll: true });
   fields.forEach(field => field.removeAttribute('aria-invalid'));
-  solution = '';
   statusMessage.textContent = '';
 });
 
@@ -221,7 +191,7 @@ form.addEventListener('submit', async event => {
   const data = Object.fromEntries(new FormData(form));
   data.name = data.name.trim();
   data.company = data.company.trim();
-  data.subject = solution || form.dataset.subject || 'Системы кондиционирования воздуха';
+  data.subject = form.dataset.subject || 'Системы кондиционирования воздуха';
   if (location.protocol === 'file:') return openDraft(data);
 
   const inputs = form.querySelectorAll('input, button');

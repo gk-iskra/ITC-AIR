@@ -49,21 +49,30 @@ async function receive(req, res) {
   reply(201);
 }
 
+async function notFound(res) {
+  // Resolve links from the site root even when the missing URL is nested.
+  const page = await readFile(join(__dirname, '404.html'), 'utf8').catch(() => 'Страница не найдена');
+  res.writeHead(404, { 'Content-Type': types['.html'] });
+  res.end(page.replace('<head>', '<head>\n  <base href="/">'));
+}
+
 const server = http.createServer(async (req, res) => {
   try {
     const path = req.url.split('?')[0];
     if (path === '/api/requests') return await receive(req, res);
-    const file = path === '/' ? '/index.html' : path;
-    if (req.method !== 'GET' || !(/^\/(index\.html|precision\.html|style\.css|script\.js)$/.test(file) ||
-        /^\/assets\/(images|clients|icons|fonts)\/[\w-]+\.(png|webp|svg|woff2)$/.test(file))) {
-      res.writeHead(404).end();
-      return;
+    const file = path === '/' ? '/index.html' : path === '/405.html' ? '/privacy.html' : path;
+    const isPage = /^\/(index|precision|commercial|multizone|split|privacy)\.html$/.test(file);
+    const isAsset = /^\/assets\/(images|clients|icons|fonts)\/[\w-]+\.(png|webp|svg|woff2)$/.test(file);
+    if (!['GET', 'HEAD'].includes(req.method) ||
+        !(isPage || isAsset || file === '/style.css' || file === '/script.js')) {
+      return notFound(res);
     }
     const contents = await readFile(join(__dirname, file));
     res.writeHead(200, { 'Content-Type': types[extname(file)] });
     res.end(contents);
   } catch (error) {
-    res.writeHead(error.code === 'ENOENT' ? 404 : 500).end();
+    if (error.code === 'ENOENT') return notFound(res);
+    res.writeHead(500).end();
   }
 });
 
