@@ -41,7 +41,7 @@ document.querySelectorAll('a[href="#top"], a[href="#request"]').forEach(link => 
     event.preventDefault();
     const target = document.querySelector(link.hash);
     const start = window.scrollY;
-    const distance = target.getBoundingClientRect().top;
+    const distance = target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginTop);
     const startTime = performance.now();
     if (location.hash !== link.hash) history.pushState(null, '', link.hash);
     target.focus({ preventScroll: true });

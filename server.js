@@ -64,7 +64,7 @@ const server = http.createServer(async (req, res) => {
     const isPage = /^\/(index|precision|commercial|multizone|split|privacy)\.html$/.test(file);
     const isAsset = /^\/assets\/(images|clients|icons|fonts)\/[\w-]+\.(png|webp|svg|woff2)$/.test(file);
     if (!['GET', 'HEAD'].includes(req.method) ||
-        !(isPage || isAsset || file === '/style.css' || file === '/script.js')) {
+        !(isPage || isAsset || file === '/style.css' || file === '/script.js' || file === '/menu.js')) {
       return notFound(res);
     }
     const contents = await readFile(join(__dirname, file));
